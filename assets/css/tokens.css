@@ -1,0 +1,58 @@
+:root {
+  --es-cor-fundo: #ffffff;
+  --es-cor-superficie: #f4f4f5;
+  --es-cor-superficie-forte: #e4e4e7;
+  --es-cor-texto: #18181b;
+  --es-cor-texto-suave: #52525b;
+  --es-cor-borda: #d4d4d8;
+  --es-cor-borda-forte: #71717a;
+  --es-cor-destaque: #18181b;
+  --es-cor-destaque-hover: #3f3f46;
+  --es-cor-destaque-texto: #ffffff;
+  --es-cor-foco: #18181b;
+  --es-cor-foco-contorno: #ffffff;
+  --es-cor-sobreposicao: rgb(24 24 27 / 0.72);
+  --es-sombra-1: 0 1px 2px rgb(24 24 27 / 0.08), 0 1px 1px rgb(24 24 27 / 0.04);
+  --es-sombra-2: 0 12px 32px rgb(24 24 27 / 0.18);
+
+  --es-fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --es-fonte-titulo: var(--es-fonte-texto);
+  --es-texto-p: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --es-texto-pequeno: 0.875rem;
+  --es-titulo-1: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --es-titulo-2: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --es-titulo-3: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --es-altura-linha: 1.6;
+  --es-altura-linha-titulo: 1.15;
+  --es-peso-titulo: 700;
+  --es-peso-forte: 600;
+
+  --es-espaco-1: 0.25rem;
+  --es-espaco-2: 0.5rem;
+  --es-espaco-3: 0.75rem;
+  --es-espaco-4: 1rem;
+  --es-espaco-5: 1.5rem;
+  --es-espaco-6: 2rem;
+  --es-espaco-7: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --es-espaco-secao: clamp(3rem, 2rem + 5vw, 6rem);
+  --es-margem-lateral: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --es-largura-conteudo: 72rem;
+  --es-largura-texto: 42rem;
+
+  --es-raio: 0.75rem;
+  --es-raio-pequeno: 0.5rem;
+  --es-raio-pilula: 999px;
+  --es-borda-largura: 1px;
+  --es-foco-largura: 3px;
+  --es-alvo-toque: 2.75rem;
+
+  --es-duracao: 240ms;
+  --es-duracao-curta: 150ms;
+  --es-curva: cubic-bezier(0.2, 0, 0, 1);
+  --es-revelar-duracao: 450ms;
+  --es-revelar-distancia: 16px;
+
+  --es-camada-topo: 10;
+  --es-camada-flutuante: 20;
+  --es-camada-modal: 40;
+}
