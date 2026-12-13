@@ -990,6 +990,76 @@
   }
 
 
+  function ligarHeroVideo() {
+    const hero = doc.querySelector('[data-dk-hero]');
+    const fundo = hero ? hero.querySelector('.dk-hero__fundo') : null;
+    let pedido = '';
+    try {
+      pedido = new URLSearchParams(janela.location.search).get('hero') || '';
+    } catch (_erro) {
+      pedido = '';
+    }
+    if (!fundo || pedido !== 'video') return;
+    const estreito = janela.matchMedia('(max-width: 700px)').matches;
+    const video = doc.createElement('video');
+    video.className = 'dk-hero__video';
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'none');
+    video.setAttribute('aria-hidden', 'true');
+    video.setAttribute('poster', estreito ? 'assets/img/hero/capa-540x960.webp' : 'assets/img/hero/capa-1280.webp');
+    video.src = estreito ? 'assets/video/hero-540x960.mp4' : 'assets/video/hero-1280.mp4';
+    const tinta = elemento('span', 'dk-hero__tinta');
+    tinta.setAttribute('aria-hidden', 'true');
+    fundo.insertBefore(tinta, fundo.firstChild);
+    fundo.insertBefore(video, fundo.firstChild);
+    hero.classList.add('dk-hero--video');
+
+    const botao = elemento('button', 'dk-hero__pausa');
+    botao.type = 'button';
+    const rotulo = elemento('span', 'dk-oculto');
+    botao.appendChild(rotulo);
+    hero.appendChild(botao);
+    const marcar = () => {
+      const tocando = !video.paused;
+      botao.classList.toggle('is-pausado', !tocando);
+      rotulo.textContent = tocando ? 'Pausar o vídeo' : 'Tocar o vídeo';
+    };
+    botao.addEventListener('click', () => {
+      if (video.paused) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => marcar());
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener('play', marcar);
+    video.addEventListener('pause', marcar);
+    marcar();
+    if (movimentoReduzido()) return;
+    const tocar = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => marcar());
+    };
+    tocar();
+    if (typeof janela.IntersectionObserver === 'function') {
+      new janela.IntersectionObserver((entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          if (video.paused && !botao.hasAttribute('data-dk-parado')) tocar();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      }).observe(hero);
+    }
+    botao.addEventListener('click', () => {
+      if (video.paused) botao.setAttribute('data-dk-parado', '');
+      else botao.removeAttribute('data-dk-parado');
+    });
+  }
+
   function ligarHeroOrbitas() {
     const hero = doc.querySelector('[data-dk-hero]');
     const canvas = hero ? hero.querySelector('[data-dk-orbitas]') : null;
@@ -1190,6 +1260,7 @@
     ligarCards();
     ligarModal();
     ligarFaq();
+    ligarHeroVideo();
     const estado = ligarHeroOrbitas();
     ligarProva();
     ligarCena();
