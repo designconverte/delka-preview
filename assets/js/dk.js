@@ -138,21 +138,14 @@
     const cena = doc.querySelector('[data-dk-cena]');
     const loja = doc.querySelector('[data-dk-loja]');
     const rodape = doc.querySelector('.dk-rodape');
-    let ultimoY = janela.scrollY;
     const sobre = (el) => {
       if (!el) return false;
       const r = el.getBoundingClientRect();
       return r.top < topo.offsetHeight && r.bottom > topo.offsetHeight;
     };
     aoRolar(() => {
-      const y = janela.scrollY;
       const escuro = sobre(hero) || sobre(cena) || sobre(loja) || sobre(rodape);
       topo.classList.toggle('dk-topo--escuro', escuro);
-      const descendo = y > ultimoY + 4;
-      const subindo = y < ultimoY - 4;
-      if (descendo && y > 600 && !doc.documentElement.classList.contains('dk-menu-aberto')) topo.classList.add('dk-topo--escondido');
-      if (subindo || y < 600) topo.classList.remove('dk-topo--escondido');
-      ultimoY = y;
     });
 
     const links = todos(topo, '.dk-topo__link');
@@ -195,7 +188,6 @@
       botao.setAttribute('aria-expanded', String(abrir));
       if (rotulo) rotulo.textContent = abrir ? 'Fechar' : 'Menu';
       doc.documentElement.classList.toggle('dk-menu-aberto', abrir);
-      topo.classList.remove('dk-topo--escondido');
       topo.classList.toggle('dk-topo--escuro', abrir || topo.classList.contains('dk-topo--escuro'));
       todos(doc, 'main, footer, .flutuante').forEach((el) => {
         if (abrir) el.setAttribute('inert', '');
@@ -508,6 +500,10 @@
       if (!ativo) return;
       indicador.style.width = `${ativo.offsetWidth}px`;
       indicador.style.transform = `translateX(${ativo.offsetLeft}px)`;
+      if (filtro.scrollWidth > filtro.clientWidth + 2) {
+        const esquerda = ativo.offsetLeft - (filtro.clientWidth - ativo.offsetWidth) / 2;
+        filtro.scrollTo({ left: Math.max(0, esquerda), behavior: movimentoReduzido() ? 'auto' : 'smooth' });
+      }
     };
     janela.requestAnimationFrame(mover);
     janela.addEventListener('resize', mover);
@@ -515,6 +511,15 @@
 
     const animar = !movimentoReduzido();
     let antes = null;
+    const voltarAoTopoDaLista = () => {
+      const topo = doc.querySelector('[data-dk-topo]');
+      const folga = (topo ? topo.offsetHeight : 64) + filtro.offsetHeight + 24;
+      const alvo = Math.max(0, lista.getBoundingClientRect().top + janela.scrollY - folga);
+      if (janela.scrollY <= alvo + 8) return;
+      const lenis = janela.ES_LENIS;
+      if (lenis && typeof lenis.scrollTo === 'function') lenis.scrollTo(alvo, { duration: animar ? 0.9 : 0, immediate: !animar });
+      else janela.scrollTo({ top: alvo, behavior: animar ? 'smooth' : 'auto' });
+    };
     filtro.addEventListener('click', (evento) => {
       const botao = evento.target && evento.target.closest ? evento.target.closest('[data-es-filtro-tipo]') : null;
       if (!botao || !animar) return;
@@ -525,6 +530,7 @@
       if (!botao) return;
       mostrar(botao.getAttribute('data-es-filtro-tipo'));
       janela.requestAnimationFrame(mover);
+      voltarAoTopoDaLista();
       if (!antes) return;
       const posicoes = antes;
       antes = null;
