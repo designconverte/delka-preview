@@ -999,7 +999,7 @@
     } catch (_erro) {
       pedido = '';
     }
-    if (!fundo || pedido !== 'video') return;
+    if (!fundo || pedido === 'orbitas') return;
     const estreito = janela.matchMedia('(max-width: 700px)').matches;
     const video = doc.createElement('video');
     video.className = 'dk-hero__video';
