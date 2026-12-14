@@ -146,6 +146,7 @@
     aoRolar(() => {
       const escuro = sobre(hero) || sobre(cena) || sobre(loja) || sobre(rodape);
       topo.classList.toggle('dk-topo--escuro', escuro);
+      topo.classList.toggle('dk-topo--rolado', janela.scrollY > 8);
     });
 
     const links = todos(topo, '.dk-topo__link');
@@ -1107,7 +1108,7 @@
     if (estado) linha.add(() => { if (typeof estado.aoVoltar === 'function') estado.aoVoltar(0); }, 1.2);
     if (!janela.ScrollTrigger) return;
     const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-    if (conteudo) gsap.fromTo(conteudo, { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: st });
+    if (conteudo) gsap.fromTo(conteudo, { y: 0, opacity: 1 }, { y: 60, opacity: 0.15, ease: 'none', scrollTrigger: st });
     if (nucleo) gsap.fromTo(nucleo, { rotation: 0, scale: 1 }, { rotation: 90, scale: 1.5, ease: 'none', scrollTrigger: Object.assign({}, st) });
     if (estado) {
       janela.ScrollTrigger.create(Object.assign({}, st, {
